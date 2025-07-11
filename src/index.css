@@ -2,41 +2,82 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/* Neonfolio Design System - Futuristic Dark Theme with Neon Accents
+All colors MUST be HSL for proper theming.
 */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Dark theme background gradients */
+    --background: 240 10% 3.9%;
+    --background-secondary: 240 8% 6%;
+    --background-tertiary: 240 12% 9%;
+    --foreground: 0 0% 98%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* Glass morphism backgrounds */
+    --glass: 240 10% 8%;
+    --glass-border: 240 30% 20%;
+    --glass-hover: 240 12% 12%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    /* Neon accent colors */
+    --neon-blue: 198 93% 60%;
+    --neon-pink: 330 85% 65%;
+    --neon-purple: 270 85% 70%;
+    --neon-cyan: 180 100% 70%;
+    
+    /* Card backgrounds with transparency */
+    --card: 240 10% 8%;
+    --card-foreground: 0 0% 95%;
+    --card-glass: 240 15% 10%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Popovers */
+    --popover: 240 10% 8%;
+    --popover-foreground: 0 0% 95%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Primary neon blue theme */
+    --primary: 198 93% 60%;
+    --primary-foreground: 240 10% 3.9%;
+    --primary-glow: 198 93% 60%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Secondary glass effect */
+    --secondary: 240 15% 15%;
+    --secondary-foreground: 0 0% 90%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Muted tones */
+    --muted: 240 6% 12%;
+    --muted-foreground: 240 5% 64.9%;
 
+    /* Accent neon pink */
+    --accent: 330 85% 65%;
+    --accent-foreground: 240 10% 3.9%;
+
+    /* Destructive */
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    /* Borders and inputs */
+    --border: 240 20% 20%;
+    --input: 240 15% 15%;
+    --ring: 198 93% 60%;
 
-    --radius: 0.5rem;
+    /* Border radius */
+    --radius: 0.75rem;
+
+    /* Gradient definitions */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--neon-blue)), hsl(var(--neon-purple)));
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--neon-pink)), hsl(var(--neon-purple)));
+    --gradient-bg: linear-gradient(135deg, hsl(var(--background)), hsl(var(--background-secondary)));
+    --gradient-glass: linear-gradient(135deg, hsl(var(--glass) / 0.6), hsl(var(--glass-hover) / 0.4));
+
+    /* Shadow definitions */
+    --shadow-neon: 0 0 20px hsl(var(--neon-blue) / 0.5);
+    --shadow-pink: 0 0 20px hsl(var(--neon-pink) / 0.5);
+    --shadow-purple: 0 0 20px hsl(var(--neon-purple) / 0.5);
+    --shadow-glass: 0 8px 32px hsl(240 10% 3.9% / 0.8);
+
+    /* Animation timing */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 
     --sidebar-background: 0 0% 98%;
 
@@ -100,6 +141,116 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-space;
+    background: var(--gradient-bg);
+    min-height: 100vh;
+  }
+
+  /* Glass morphism utilities */
+  .glass-card {
+    @apply backdrop-blur-xl bg-glass/60 border border-glass-border/30 rounded-xl;
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:bg-glass-hover/70 hover:border-glass-border/50;
+  }
+
+  /* Neon glow effects */
+  .neon-glow-blue {
+    box-shadow: var(--shadow-neon);
+  }
+
+  .neon-glow-pink {
+    box-shadow: var(--shadow-pink);
+  }
+
+  .neon-glow-purple {
+    box-shadow: var(--shadow-purple);
+  }
+
+  /* Animated gradients */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-border {
+    position: relative;
+    background: var(--gradient-primary);
+    border-radius: var(--radius);
+    padding: 2px;
+  }
+
+  .gradient-border > * {
+    background: hsl(var(--background));
+    border-radius: calc(var(--radius) - 2px);
+  }
+
+  /* Floating animations */
+  .floating {
+    animation: floating 6s ease-in-out infinite;
+  }
+
+  .floating-delayed {
+    animation: floating 6s ease-in-out infinite;
+    animation-delay: -3s;
+  }
+
+  /* Pulse glow animation */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+}
+
+@layer components {
+  /* Custom button variants */
+  .btn-neon {
+    @apply bg-gradient-to-r from-neon-blue to-neon-purple text-foreground font-medium px-6 py-3 rounded-lg;
+    @apply transition-all duration-300 hover:scale-105 focus:scale-105;
+    box-shadow: var(--shadow-neon);
+  }
+
+  .btn-glass {
+    @apply glass-card-hover text-foreground font-medium px-6 py-3;
+    @apply transition-all duration-300 hover:scale-105 focus:scale-105;
+  }
+
+  /* Form styling */
+  .input-glass {
+    @apply glass-card bg-input/50 border-glass-border/30 text-foreground placeholder:text-muted-foreground;
+    @apply focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all duration-300;
+  }
+}
+
+/* Keyframe animations */
+@keyframes floating {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: var(--shadow-neon); }
+  100% { box-shadow: 0 0 40px hsl(var(--neon-blue) / 0.8), 0 0 80px hsl(var(--neon-blue) / 0.4); }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Scroll-based animations */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .animate-on-scroll.in-view {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
