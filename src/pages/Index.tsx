@@ -116,12 +116,13 @@ const Index = () => {
                   Neonfolio Founder
                 </Badge>
                 <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
-                  <span className="gradient-text">Designing</span> the Future of{" "}
+                  <span className="gradient-text">Building</span> the Future of{" "}
                   <span className="text-neon-pink">Digital Portfolios</span>
                 </h1>
                 <p className="text-xl text-muted-foreground max-w-lg">
-                  Creating revolutionary portfolio experiences that blend cutting-edge design 
-                  with immersive technology. Welcome to the next generation of digital presence.
+                  Founding a revolutionary startup that's reimagining portfolio experiences through 
+                  cutting-edge design and immersive technology. Join me on this journey to transform 
+                  digital presence.
                 </p>
               </div>
               
@@ -156,14 +157,14 @@ const Index = () => {
               {/* Floating stats */}
               <div className="absolute -top-4 -right-4 glass-card p-4 floating">
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-neon-blue">500+</div>
-                  <div className="text-sm text-muted-foreground">Templates Created</div>
+                  <div className="text-2xl font-bold text-neon-blue">25+</div>
+                  <div className="text-sm text-muted-foreground">Templates Designed</div>
                 </div>
               </div>
               <div className="absolute -bottom-4 -left-4 glass-card p-4 floating-delayed">
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-neon-pink">50k+</div>
-                  <div className="text-sm text-muted-foreground">Happy Clients</div>
+                  <div className="text-2xl font-bold text-neon-pink">2024</div>
+                  <div className="text-sm text-muted-foreground">Founded</div>
                 </div>
               </div>
             </div>
@@ -182,12 +183,13 @@ const Index = () => {
           <div className="max-w-4xl mx-auto text-center space-y-12">
             <div className="space-y-6 animate-on-scroll">
               <h2 className="text-4xl lg:text-5xl font-bold">
-                About <span className="gradient-text">The Visionary</span>
+                About <span className="gradient-text">The Founder</span>
               </h2>
               <p className="text-xl text-muted-foreground leading-relaxed">
-                I'm a digital pioneer who believes that every portfolio should be a masterpiece. 
-                With over a decade of experience in cutting-edge design and technology, I founded 
-                Neonfolio to revolutionize how creators showcase their work in the digital realm.
+                I'm a passionate entrepreneur and designer who saw a gap in the portfolio template market. 
+                After years of creating custom portfolio designs for clients, I realized the need for 
+                premium, futuristic templates that truly stand out. That's how Neonfolio was born in 2024 - 
+                a startup dedicated to revolutionizing digital portfolios.
               </p>
             </div>
 
@@ -308,9 +310,9 @@ const Index = () => {
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
-              { name: "Sarah Chen", role: "UX Designer", company: "TechFlow", rating: 5, text: "Neonfolio transformed my online presence completely. The futuristic design perfectly represents my brand." },
-              { name: "Marcus Rodriguez", role: "Creative Director", company: "Digital Dreams", rating: 5, text: "The attention to detail is extraordinary. My portfolio has never looked more professional and engaging." },
-              { name: "Emma Thompson", role: "Frontend Developer", company: "Code Craft", rating: 5, text: "The glassmorphism effects and animations are simply stunning. It's exactly what I needed for my portfolio." }
+              { name: "Sarah Chen", role: "UX Designer", company: "TechFlow", rating: 5, text: "Working with the Neonfolio founder was incredible. The early templates showcase such innovative thinking and design excellence." },
+              { name: "Marcus Rodriguez", role: "Creative Director", company: "Digital Dreams", rating: 5, text: "As an early collaborator, I've seen the vision come to life. The attention to detail and future-forward approach is remarkable." },
+              { name: "Emma Thompson", role: "Frontend Developer", company: "Code Craft", rating: 5, text: "The prototype templates already look stunning. Can't wait to see where this startup takes portfolio design." }
             ].map((testimonial, index) => (
               <Card key={index} className="glass-card-hover animate-on-scroll p-6">
                 <CardContent className="p-0 space-y-4">
